@@ -1,8 +1,6 @@
-SCons processes the commands in the SConstruct in order as they appear. These commands build a dependency tree. The dependency tree contains [Node Objects](Nodes) that correspond to some sort of object to be built. Which Nodes to build in the dependency tree is determined by the command line arguments given by the user. 
+SCons processes the commands in the configuration files (SConstruct and any SConscripts) in order as they appear. These commands build a dependency tree of [Node Objects](Nodes) that correspond to objects (sources and targets) used in the build. Which Nodes to build in the dependency tree is determined by the command line arguments given by the user.  When the tree is complete, SCons walks it, determining which targets are out of date and builds them, continuing until all of the selected targets are up to date.
 
-We now have a family of trees (a forest) that represent the topmost files to build. All of the files that are out of date are built. This process recurses to ensure all subsequent Nodes are built as needed.
-
-Note that this gives the appearance of SCons being two-pass.  If the commands don't contribute directly to building up the dependency tree, such as pure Python code that does not use the API, they can be executed right away, while commands which instruct SCons about targets, dependencies and other such matters are deferred until the full dependency picture is complete. As SCons is running it will tell you when it switches to the build phase:
+This gives the appearance of SCons being two-pass.  If the commands don't contribute directly to building up the dependency tree, such as pure Python code that does not use the API, they can be executed right away, while commands which instruct SCons about targets, dependencies and other such matters are acted on to build the tree, but their corresponding actions are not executed until the tree walk takes place. As SCons is running it will tell you when it switches to the build phase:
 ```
 scons: done reading SConscript files.
 scons: Building targets ...
