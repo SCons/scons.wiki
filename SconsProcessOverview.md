@@ -59,7 +59,7 @@ The commands you can use in the SConstruct or SConscript files can be categorize
 * Admin/Bookkeeping Commands
 * Actions
 
-A complete reference of commands in on the [Man page](http://www.scons.org/doc/HTML/scons-man.html). 
+A complete reference of commands is on the [Man page](http://www.scons.org/doc/HTML/scons-man.html). 
 
 # Node Commands
 
