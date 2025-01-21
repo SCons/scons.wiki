@@ -96,8 +96,8 @@ Install file: "pyfiles/hello2.pyc" as "/usr/local/bin/pyfiles/hello2.pyc"
 
 The current user and reference manuals are available as PDF 
 
-[manual.pdf](manual.pdf) [reference.pdf](reference.pdf) 
+[manual.pdf](cpython-manual.pdf) [reference.pdf](cpython-reference.pdf) 
 
 and HTML versions 
 
-[manual.html](manual.html) [reference.html](reference.html) 
+[manual.html](cpython-manual.html) [reference.html](cpython-reference.html) 
