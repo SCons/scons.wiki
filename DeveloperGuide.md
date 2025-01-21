@@ -18,7 +18,7 @@ This is the SCons Developer Guide.  Start here to [learn how to contribute to SC
     * [Writing and debugging tests](DevGuide-TestingMethodology)
     * [git workflows](GitWorkflows), explains how to work with git to submit your patches
     * [SCons Build Requirements](SconsBuildRequirements), which packages you need for a full build
-    * [Packaging](SimplifiedReleaseProcedure)
+    * [Packaging](SConsReleaseProcedure)
 * [Architecture](DevGuide-ArchitectureOverview)
     * [Installation](DevGuide-Installation) (the way SCons is meant to be found)
     * [Nodes](DevGuide-Nodes) (Dir, File, Value, ...)
