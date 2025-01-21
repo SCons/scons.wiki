@@ -100,4 +100,4 @@ The current user and reference manuals are available as PDF
 
 and HTML versions 
 
-[manual.html](cpython-manual.html) [reference.html](cpython-reference.html) 
+[manual.html](CPythonTool/cpython-manual.html) [reference.html](cpython-reference.html) 
