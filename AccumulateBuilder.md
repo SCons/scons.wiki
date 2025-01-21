@@ -1,3 +1,5 @@
+# Accumulate Builder
+
 ## Description of Problem
 
 Many a time it is necessary to create a ZIP file or tarball for distribution of sources, binaries, and documentation.  The ZIP file or tarball also must be properly rooted. 

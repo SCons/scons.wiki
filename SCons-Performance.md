@@ -4,7 +4,7 @@ The content below is quite old at this point and is being kept for historical re
 The project is aware that there are many faster options than SCons.  We are working on performance and have been for several years.
 That said, if you have a complicated build SCons may still be the best option for you if you care about correctness.
 
-# Historical part of this page (most of this content is from 2013 or before)
+## Historical part of this page (most of this content is from 2013 or before)
 Looking around on the Internet, a lot of places can be found where people complain about SCons being horrendously slow, up to the point that it's unusable (for them). One of the most prominent ones seems to be a series of blog articles by Eric Melski: 
 * [https://blog.melski.net/2011/05/23/why-is-scons-so-slow/](https://blog.melski.net/2011/05/23/why-is-scons-so-slow/) 
 * [https://www.electric-cloud.com/blog/2010/03/08/how-scalable-is-scons/](https://www.electric-cloud.com/blog/2010/03/08/how-scalable-is-scons/) 
@@ -29,9 +29,9 @@ So what's true? Does SCons get slow on large builds? And exactly when does this 
 In order to possibly answer some of these questions, I started my own investigations. This meant running a lot of SCons builds under various conditions and recording and evaluating the results. 
 
 
-# Reviewing the Taskmaster
+## Reviewing the Taskmaster
 
-In this first part of my investigations, I concentrated on busting the myth that SCons' Taskmaster would show quadratic time complexity behaviour. My basic approach for this was to double up the number of C/CPP files for a given benchmark project, and then compare the profiling output. I assumed that a badly designed Taskmaster would lead to a large increase of running time for the "tasking" parts. 
+In this first part of my investigations, I concentrated on busting the myth that SCons' Taskmaster would show quadratic time complexity behavior. My basic approach for this was to double up the number of C/CPP files for a given benchmark project, and then compare the profiling output. I assumed that a badly designed Taskmaster would lead to a large increase of running time for the "tasking" parts. 
 
 
 ## Repositories
@@ -75,7 +75,7 @@ I ran my own series of builds as "clean build" (from scratch), "update" and as "
 
 The measured times don't show a dramatic quadratic increase as claimed. You'll certainly notice that the X axis is scaled differently. That's because I couldn't reach any higher number of C files without my machine starting to swap memory. At the maximum of 16500 C files, SCons required about 1GB of RAM for a clean build, and the update runs as well. The rest of my total 2GB was taken by the OS, which makes me wonder how Eric Melski was able to reach those high numbers of files. By letting the machine swap freely? This would explain the increase of build times, starting at about 20000 C files in his data. 
 
-Another thing is, that if a quadratic behaviour for the whole process can be seen, I'd expect at least one module or function to show `O(n**2)` behavior or worse. I mean, if there were a design flaw to be found, it shouldn't affect the whole program/framework but only a part of it, like a module or a single function. This bug would then grow exponentially over the number of files, and drag the overall performance of SCons down. 
+Another thing is, that if a quadratic behavior for the whole process can be seen, I'd expect at least one module or function to show `O(n**2)` behavior or worse. I mean, if there were a design flaw to be found, it shouldn't affect the whole program/framework but only a part of it, like a module or a single function. This bug would then grow exponentially over the number of files, and drag the overall performance of SCons down. 
 
 So I did a full profiling run with `cProfile.py` for the two project sizes `d` (8500 files) and `e` (16500 files). You'll find the complete results in the repo, with all the timings, memory consumption and `pstats` files. Here are the profiling results for an update run: 
 
@@ -270,7 +270,7 @@ As an example of what's actually behind these graphs, here's the full array of s
 ![](https://github.com/SCons/scons/wiki/WhySconsIsNotSlow/parallel_wbuild_1_12.png) 
 
 
-# Testsuite and `fastcpp` Tool
+## Testsuite and `fastcpp` Tool
 
 So far, we've seen that SCons doesn't perform that bad and with that I mean "It seems to scale pretty well.". To me this indicates that our Taskmaster is doing a good job (despite common belief) and we don't have a more general problem in our source code where quadratic, or higher, complexity goes havoc. Still the update times could probably be a little smaller, which raises the questions 
 
@@ -301,7 +301,7 @@ src_suffix = '$OBJSUFFIX',
 ```
 
 This means that they have to get substituted every time a corresponding target gets built. 
-1. Somewhat related to this is the flexibility that we offer when specifiying C/CPP source files. By adding a large list of different scanners for file suffixes,
+1. Somewhat related to this is the flexibility that we offer when specifying C/CPP source files. By adding a large list of different scanners for file suffixes,
 ```python
 CSuffixes = [".c", ".C", ".cxx", ".cpp", ".c++", ".cc",
              ".h", ".H", ".hxx", ".hpp", ".hh",
