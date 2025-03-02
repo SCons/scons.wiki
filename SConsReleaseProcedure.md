@@ -101,7 +101,7 @@ twine upload --repository-url https://test.pypi.org/legacy/ build/dist/scons-?.?
 # Be sure to do this on both windows and non-windows systems
 virtualenv venv
 . venv/bin/activate
-pip install --index-url https://test.pypi.org/simple/ scons==3.0.0.alpha.20170821
+pip install --index-url https://test.pypi.org/simple/ scons==4.9.0
 scons --version
 ```
 
