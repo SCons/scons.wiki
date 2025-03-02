@@ -108,7 +108,7 @@ scons --version
 - [ ] Upload to Pypi #
 
 ```bash
-twine upload  build/dist/SCons-*.tar.gz build/dist/SCons*.whl
+twine upload  build/dist/scons-?.?.?.tar.gz build/dist/scons-?.?.?-py3-none-any.whl
 ```
 
 ## After Release
