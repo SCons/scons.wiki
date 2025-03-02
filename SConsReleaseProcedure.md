@@ -87,12 +87,12 @@ git push --tags
 - [ ] Upload to testpypi #
 
 ```bash
-python setup.py bdist_wheel
-python setup.py sdist --format=gztar
+python -m build
+
 # If you have a ~/.pypirc
-twine upload -r pypitest build/dist/SCons-*.{tar.gz,whl}
+twine upload -r pypitest build/dist/scons-?.?.?.tar.gz build/dist/scons-?.?.?-py3-none-any.whl
 # else this will prompt you for your pypi or test pypi username/password
-twine upload --repository-url https://test.pypi.org/legacy/ build/dist/SCons-*.{tar.gz,whl}
+twine upload --repository-url https://test.pypi.org/legacy/ build/dist/scons-?.?.?.tar.gz build/dist/scons-?.?.?-py3-none-any.whl
 ```
 
 - [ ] Test package:
