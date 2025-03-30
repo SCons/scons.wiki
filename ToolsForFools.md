@@ -1,8 +1,8 @@
 # A simple Builder, and its evolution to a Tool
 
-This small article discusses the different possible approaches while trying to teach SCons how to compile and process exotic file types, in order to support new tools. This can be a compiler for a sparsely used language like [Befunge](http://www.esolangs.org/wiki/Befunge) or a documentation processor like [AsciiDoc](https://asciidoctor.org/docs/what-is-asciidoc/), which aren't supported by the SCons core.
+This article discusses some different approaches in teaching SCons how to process and/or produce unknown file types. You might need to do this if you want to use a compiler for a new or sparsely used language like [Befunge](http://www.esolangs.org/wiki/Befunge) or a documentation processor like [AsciiDoc](https://asciidoctor.org/docs/what-is-asciidoc/), or even if you want to generate locally interesting log or report files. The common factor is that the SCons core does not have built-in support for what you need.
 
-Based on my personal experiences (and preferences!) I outline some of the basic points you have to look out for, when implementing an SCons Tool. Visit the [Tools Index](http://www.scons.org/wiki/ToolsIndex) for a list of currently available extension packages, which can serve as examples for your own code. 
+Based on my personal experiences (and preferences!) I outline some of the basic points you have to look out for when implementing an SCons Tool. Visit the [Tools Index](http://www.scons.org/wiki/ToolsIndex) for a list of currently available extension packages, which can serve as examples for your own code. 
 
 Throughout the text I'll use a rather unknown compiler as example, JAL. This acronym stands for "Just Another Language", and is an alternative to programming PIC microprocessors in Assembler (shudder!). The language itself reminds a bit of PASCAL, decide for yourself whether this is a good or bad thing. `;)` 
 
