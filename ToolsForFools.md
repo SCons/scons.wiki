@@ -11,11 +11,9 @@ If you actually want to give the JAL compiler a try, it can be downloaded from [
 
 ## Start with the command line
 
-From the JAL input file `alarm.jal` the command "`jalv2 alarm.jal`" creates an `*.asm` file, named `alarm.asm`, for the PIC microcontroller (and some other files as well, but let's leave that for later now). As a first simple approach you could try to implement this call as a `Command()` action (chap. 18 _Not Writing a Builder: the Command Builder_ in User Guide) in your SConstruct: 
-
+From the JAL input file `alarm.jal` the command "`jalv2 alarm.jal`" creates an `*.asm` file, named `alarm.asm`, for the PIC microcontroller (and some other files as well, but let's leave that for later now). As a first simple approach you could try to implement this call as a `Command()` action ([Chapter 18 Not Writing a Builder: the Command Builder](https://scons.org/doc/production/HTML/scons-user.html#chap-builders-commands) in the User Guide) in your SConstruct: 
 
 ## Command wrapper
-
 
 ```python
 env.Command("alarm.asm", "alarm.jal", "/opt/jalv24n/bin/jalv2 -asm $TARGET $SOURCE")
