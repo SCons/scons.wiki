@@ -31,20 +31,20 @@ This should, ideally, not reference the current SCons design and/or implementati
     - [Emitters](#emitters)
     - [Scanners](#scanners)
   - [Discussion](#discussion)
-  - [File System entities](#file-system-entities)
-  - [Schedule arcs](#schedule arcs)
-  - [Is a schedule graph a dual?](#is-a-schedule-graph-a-dual)
-  - [Returning Executors from Builders](#returning-executors-from-builders)
-    - [Greg Noel Builder Return Proposal](#greg-noel-builder-return-proposal)
-  - [Emitters v. Scanners](#emitters-v-scanners)
-    - [Greg Noel Emitter Scanner Proposal](#greg-noel-emitter-scanner-proposal)
-      - [Emitters](#emitters)
-      - [Scanners](#scanners)
-      - [Dependencies](#dependencies)
-      - [Emitter help](#emitter-help)
-      - [ProxyNode](#proxynode)
-      - [Doodles](#doodles)
-      - [Comments](#comments)
+    - [File System entities](#file-system-entities-discussion)
+    - [Schedule arcs](#schedule arcs-discussion)
+    - [Is a schedule graph a dual?](#is-a-schedule-graph-a-dual-discussion)
+    - [Returning Executors from Builders](#returning-executors-from-builders-discussion)
+      - [Greg Noel Builder Return Proposal](#greg-noel-builder-return-proposal)
+    - [Emitters v. Scanners](#emitters-v-scanners-discussion)
+      - [Greg Noel Emitter Scanner Proposal](#greg-noel-emitter-scanner-proposal)
+        - [Emitters](#emitters-discussion)
+        - [Scanners](#scanners-discussion)
+        - [Dependencies](#dependencies-discussion)
+        - [Emitter help](#emitter-help-discussion)
+        - [ProxyNode](#proxynode-discussion)
+        - [Doodles](#doodles-discussion)
+        - [Comments](#comments-discussion)
 <!-- /TOC -->
 
 # Classes
@@ -60,7 +60,7 @@ This is the encapsulating concept for all of the "things" that can get built or 
 
 ### File System entities
 
-[Discussion](#filesystem-entities)
+[Discussion](#file-system-entities-discussion)
 
 
 #### Entry Stem Cell
@@ -123,7 +123,7 @@ WILD IDEA:  Is it possible that `Alias` should basically be `Entity`, except as 
 
 The schedule graph is the transverse dual of the dependency graph: the schedule graph can be calculated from the dependency graph and the dependency graph can be calculated from the schedule graph.
 
-[Discussion](#is-a-schedule-graph-a-dual)
+[Discussion](#is-a-schedule-graph-a-dual-discussion)
 
 
 ### Schedule items
@@ -141,7 +141,7 @@ A:  (((JGN))) Hmmm...  Actually, in TNG, the schedule items refer to `Entity` ob
 
 Conceptually, an arc in the schedule graph is labeled with an `Entity` from the dependency graph.  In reality, a given schedule arc represents the M*N arcs from the set of M sources that produce a common set of N targets.
 
-[Discussion](#schedule-arcs)
+[Discussion](#schedule-arcs-discussion)
 
 
 ## Environment
@@ -195,7 +195,7 @@ xxx (((Maybe belongs in its own second-level head?)))
 
 ### Builder
 
-[Discussion](#should-builders-return-executors)
+[Discussion](#should-builders-return-executors-discussion)
 
 Eliminate emitters by subclassing?  That is, a Program() is really just a subclass of File with some additional methods and logic specific to what a Program Node needs?
 
@@ -205,7 +205,7 @@ Eliminate emitters by subclassing?  That is, a Program() is really just a subcla
 
 ### Executor
 
-Discussion](#should-builders-return-executors)
+Discussion](#should-builders-return-executors-discussion)
 
 One-to-one with DAGNodes?  Maybe the same?
 (((JGN: Yes, modulo leaves of the dependency graph, which do not always have unique `Executor` objects.)))
@@ -239,11 +239,12 @@ xxx
 # Discussion
 
 Discussions about unresolved issues for the Design page.
+
 *Note: after GitHub migration, a separate page no longer works well, so moved to end of main page.*
 
 This should, ideally, not reference the current SCons design and/or implementation.  For that, go to [Implementation](Implementation).
 
-# File System entities
+## File system entities discussion
 
 (((JGN: Should we mention here that this is probably an ABC for the entities in this section?  Or is this the forwarding class that provides morphability by referring to one of the entity types in this section?)))
 (((SK:  ABC?  What's that?  I was just viewing this as the encapsulating header for this section of the document, not as a separate class...)))
@@ -256,7 +257,7 @@ This should, ideally, not reference the current SCons design and/or implementati
 (((SK:  Well, that's just my current suggestion.  I'm not completely sure either way.  I see the advantage to what you're suggesting -- have each class do one thing well, instead of the "Entry" object needing to know how to forward requests *and* disambiguate.  But it also seemed like it might be cleaner to have fewer classes, too...)))
 
 
-# Schedule arcs
+## Schedule arcs discussion
 
 (((SK:  "...labeled with _an_ Entity...?"  Really?  Singular?  Given that any arc really represents M\*N dependencies that get updated by that build, what's the advantage of labeling it with an arbitrary `Entity` from that set?)))
 (((JGN: Yes.  Yes.  And yes. ;-) Abstractly  (conceptually) the nodes are replaced by arcs and the arcs replaced by nodes, so the M\*N arcs between entities that represent a build are replaced by M\*N nodes with arcs labeled with a (singular) entity.  Practically (actuality), the M\*N nodes are collapsed into a single node with M+N arcs.  Does that explain it better?  If so, do you want to rewrite it to make it clear?)))
@@ -266,15 +267,14 @@ This should, ideally, not reference the current SCons design and/or implementati
 (((JGN: (later re-edit: I'm making it three nodes crossing to four nodes, since with three of everything, it quickly becomes confusing.)  OK, we start with seven Files (three on the top and four on the bottom) and twelve arcs.  We create the dual by changing the nodes to arcs and the arcs to nodes.  This gives us twelve nodes linked by, hmmm, I see the problem you're having with the analysis.  The hidden assumption is that the fan-in and fan-out are (approximately) the same for the original nodes above and below the MxN crossover.  That is the three "top" nodes each have a fan-in of four and the four bottom nodes have a fan-out of three.  When the three top nodes are converted to arcs, they each connect to four former arcs that are now nodes (and similarly for the bottom nodes, with four and three), so you get twelve arcs entering the collapsed node and twelve arcs leaving it.  Three quadruples of the entering nodes are redundant, with the same label, so they are merged and you get a node with three arcs entering it, each labeled with a single entity (and similarly with the arcs leaving).  So you get an input arc labeled with the single entity x.in, an input arc labeled with the single entity y.in, an input arc labeled with the single entity z.in, an output arc labeled with the single entity a.out, an output arc labeled with the single entity b.out, an output arc labeled with the single entity c.out, and an output arc labeled with the single entity d.out.  All entities label an arc, all arcs are labeled with a single entity.  Why is the labeling necessary?  Now I wish I hadn't mentioned it, but at the time, I thought I was giving an intuitive insight to make things clearer.)))
 
 
-# Is a schedule graph a dual?
+## Is a schedule graph a dual?
 
 (((SK:  [GregNoel](GregNoel) suggests that the schedule graph should be a dual of the dependency graph.  The definitions of dual I find suggest that a dual is actually a mapping of enclosed plane regions of a graph to Nodes in the dual graph, with arcs in the dual graph that correspond to arcs in the original graph that border two plane regions.  Greg, either "dual" isn't the correct term for what you have in mind, or I have the incorrect definition of "dual", or you have some more sophisticated transformation in mind that we need to define more specifically.  Please clarify.)))
 (((JGN: Huh.  I threw away my forty-year-old college textbooks when I moved (after all, what use would I have for them?), but I still have some of my class notes (some were lost in a roof leak), including my first semester of graph theory.  My instructor was a brilliant teacher who had the bad habit of using a different notation than the textbook and covering about three times what was in the official syllabus, so even if I had the textbook I may not have been able to find the relevant chapter.  However, on one page I find (translated from my shorthand, badly needed when taking notes in his classes), "Dual (equivalent) exchange nodes, arcs; split and merge" surrounded by calculations about digraphs.  It's nowhere near the notes about planar graphs (which is all Wikipedia covers) and just as far from the topic of DAGs.  There are some calculations about merging and splitting nodes and arcs as part of the process (which I was doing) and a lemma that duals G* and G** of a graph G may not be the same (which I hadn't remembered, I thought duals were topologically equivalent), ah, I see, the splitting and merging can cause them to be different (but there's some sort of a family equivalence? I'm not understanding all this).  Given that graph theory was his field, it's possible that these were research results that didn't stand the test of time and duals are now only defined on planar graphs, but it also could be that Wikipedia, _et.al._, are simply covering the highlights, not the whole topic.  It's clear that a DAG need not be planar, so that definition of dual cannot be applied here.  My notes reflect what I remember about duals, but there doesn't seem to be any description of what I remember in today's references, at least under that name.  So I don't know where to go from here.)))
 
-<a name="builders_return_executors"></a>
-# Returning Executors from Builders
+## Returning Executors from Builders Discussion
 
-## Greg Noel Builder Return Proposal
+### Greg Noel Builder Return Proposal
 
 Several trains of thought have made me ponder what a builder should return.  Somehow, a list of Nodes just never has sat well with me.
 
@@ -302,17 +302,17 @@ I think this also takes us a big step closer to being able to add steps at build
 
 A problem: What to return from `Object('foo.c bar.c'.split())`?  When it was just a list of nodes, it was simple, but if we're going to return an object, it must somehow be a composite object containing (or referring to) both build steps.  Something to figure out.
 
-# Emitters v. Scanners
+## Emitters v. Scanners
 
 SCons currently divides processing between an emitter (run at parse time to identify secondary sources and targets) and scanners (run at build time to identify additional upstream dependencies).  The SCons design did not anticipate that an emitter might need to examine the file in order to make these determinations.
 
 
-## Greg Noel Emitter Scanner Proposal
+### Greg Noel Emitter Scanner Proposal
 
 Executive summary: Emitters generate guesses as to what a build will use as sources and targets.  Scanners can modify those choices if they are incorrect.  Emitters are not allowed to open the source; scanners are invoked after the source is up-to-date.
 
 
-### Emitters
+#### Emitters
 
 Emitters are a function of an Executor object and a Node object.  The results are applied to the Executor object.
 
@@ -325,7 +325,7 @@ We introduce an unenforceable convention that emitters do not look at the source
 An emitter is free to look for information in other ways; a Java emitter might Glob() in the output directory to see what files already exist that could have been created for the given source file and nominate those as additional outputs (which would have to be repaired latter by a scanner).
 
 
-### Scanners
+#### Scanners
 
 The term "scanner" is used with at least four distinct meanings:
 
@@ -338,7 +338,7 @@ The term "scanner" is used with at least four distinct meanings:
 Scanners are a function of an Executor object and (optionally) a Node object.  The results are applied to the Executor object.
 
 
-### Dependencies
+#### Dependencies
 
 Upstream dependencies are easy: when in doubt, don't emit it and add it during scanning.  We have plenty of machinery to deal with this sort of thing.  (Examples: implicit dependencies, batch clusters.)
 
@@ -347,7 +347,7 @@ Downstream dependencies are harder.  In general, it's better to specify too many
 The only real pain is adding a target that wasn't predicted in advance (more generally, can't be known until the source is up-to-date), and then only if the target was used by another build.  Until the build is run, you wouldn't know that the dependency existed, so there would have to be some other way to force the sequencing in those cases.
 
 
-### Emitter help
+#### Emitter help
 
 The only way I can see out of this is to give the emitter something to emit that can be used to tie things together later.  That effectively converts it into something that we can already handle, although the devil will be in the details.
 
@@ -361,7 +361,7 @@ Only the last one is potentially expensive: when the pattern was created, it wou
 xxx is this sufficient?  should a proxy for fill-in be distinct from a proxy for wildcard matching?
 
 
-### ProxyNode
+#### ProxyNode
 
 Let's call it a `ProxyNode` object for the sake of discussion.
 
@@ -370,22 +370,22 @@ So where does a `ProxyNode` fit?  I don't think it makes sense for it to stand i
 xxx
 
 
-### Doodles
+#### Doodles
 
 
-```txt
-        def sources_from_file(executor, node):
-                ### 'node' is None for target scanner
-                srcs = File('prog.srcs')
-                srcs = [s.strip() for s in srcs.readlines()]
-                executor.AddSources(srcs)
+```py
+def sources_from_file(executor, node):
+        ### 'node' is None for target scanner
+        srcs = File('prog.srcs')
+        srcs = [s.strip() for s in srcs.readlines()]
+        executor.AddSources(srcs)
 
-        pgm = Program('prog', [])
-        pgm.Requires('prog.srcs')
-        pgm.TargetScanner(sources_from_file)
+pgm = Program('prog', [])
+pgm.Requires('prog.srcs')
+pgm.TargetScanner(sources_from_file)
 ```
 
-### Comments
+#### Comments
 
 JGN: Still a draft; please ask questions to help me make it better.  There's an xxx where I know more is needed; suggestions welcome.
 
