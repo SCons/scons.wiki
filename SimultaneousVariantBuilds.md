@@ -1,3 +1,4 @@
+[NOTE: this page was modified as it originally mentioned `build_dir`, which got renamed.]
 
 This page demonstrates how to tell SCons to build multiple variants of your software all at the same time, for example: 
 
