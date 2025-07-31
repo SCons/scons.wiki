@@ -1,6 +1,6 @@
 Preston L. Bannister
 
-[http://bannister.us](http://bannister.us)
+[https://bannister.us](https://bannister.us)
 
 [preston@bannister.us](mailto:preston@bannister.us) 
 
