@@ -57,7 +57,7 @@ Still open:
 
 ---
 
-Some assorted notes after having spent some time trying to improve the messages with the current architecture:
+Some assorted notes after having spent some time trying to improve the messages with the current architecture (@mwichmann)
 
 The main complication is the simple fact that tools don't get a chance to do anything unless they're called, so they're currently a bad place to register "builders that could be, but aren't yet", or the "file associations" that could be created.  To distingush a builder that could exist but doesn't, from some other missing environment method (e.g. typo, or missing `AddMethod` call in this env), we do indeed need a list - where would it come from? One could add a function tool modules to record intent, but walking through all the findable tools to see if they have such a function and calling it doesn't seem a great idea, there are tons of tool modules (well over 100), and as noted about, need to account for user-added modules too.
 
