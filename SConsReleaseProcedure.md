@@ -90,9 +90,9 @@ git push --tags
 ```bash
 
 # If you have a ~/.pypirc
-twine upload -r pypitest built/dist/scons-?.?.?.tar.gz built/dist/scons-?.?.?-py3-none-any.whl
+twine upload -r pypitest build/dist/scons-?.?.?.tar.gz build/dist/scons-?.?.?-py3-none-any.whl
 # else this will prompt you for your pypi or test pypi username/password
-twine upload --repository-url https://test.pypi.org/legacy/ built/dist/scons-?.?.?.tar.gz built/dist/scons-?.?.?-py3-none-any.whl
+twine upload --repository-url https://test.pypi.org/legacy/ build/dist/scons-?.?.?.tar.gz build/dist/scons-?.?.?-py3-none-any.whl
 ```
 
 - [ ] Test package:
@@ -109,7 +109,7 @@ scons --version
 
 ```bash
 # This is now in dist 
-twine upload  build/dist/scons-?.?.?.tar.gz built/dist/scons-?.?.?-py3-none-any.whl
+twine upload  build/dist/scons-?.?.?.tar.gz build/dist/scons-?.?.?-py3-none-any.whl
 ```
 
 ## After Release
