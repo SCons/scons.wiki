@@ -9,6 +9,7 @@ Pros:
 * Has auto-configuration abilities. 
 * Can be distributed with the software product, so users do not need to install it. This reduces the dependencies your users need to python, which almost everyone already has (or can easily get) 
 * No need for intermediate steps like generating a makefile and then using a makefile; likewise, no need for many tools like automake, autoconf, autoreconf, make, ... scons is all-in-one, self-contained, usable with a single call, making it easier for users 
+* Handles filenames and paths with spaces reasonably well.
 
 Cons: 
 
