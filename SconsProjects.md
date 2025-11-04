@@ -45,16 +45,7 @@ Less active projects, which use SCons as their build system:
 * [Spook](http://incise.org:82/cgi-bin/viewcvs.cgi/spook/) (X11 window manager) This project has disappeared almost without trace. 
 * [CapiSuite](http://www.capisuite.de) (ISDN telecommunication suite) See [SConstruct](https://h3281.serverkompetenz.net/repos/capisuite/trunk/capisuite/SConstruct) and referenced files. The previous maintainer has left the project and there has been no news of a new contributor for over a year. 
 * [kio-clucene](http://kioclucene.objectis.net/) (flexible local search kio-slave for KDE) There appears to be no activity since 2005. 
-* [Libverticale-xhtml](http://sourceforge.net/projects/libverticale/) A semantic art gallery framework. The developer has [announced that it it no longer under development](http://sourceforge.net/projects/libverticale/). 
-* [Rekall](http://www.rekallrevealed.org/) (KDE database frontend) 
-Projects which previously used SCons as their build system: 
-
-* [OpenWengo](http://www.openwengo.com/) (VoIP softphone) SCons was used for one and a half years, but [it has now been removed](http://dev.openwengo.org/trac/openwengo/trac.cgi/changeset/11298) in favour of CMake. 
-* [XMMS2](http://xmms2.xmms.se) Next generation XMMS software. Has now switched to [waf](http://code.google.com/p/waf). 
-* [KDevelop](http://www.kdevelop.org/) (IDE for C++ and other languages) They created a proof of concept for using scons, but later [switched](http://lwn.net/Articles/188693) to CMake. 
-* [bksys](http://freehackers.org/~tnagy/bksys.html) was a scons-based build system used by kde programs. In 2006 it evolved into [waf](http://code.google.com/p/waf), a competitor for SCons. 
-* [Delta3D](http://delta3d.org/) Open source gaming and simulations engine, switched to CMake 
-
+* [Libverticale-xhtml](http://sourceforge.net/projects/libverticale/) A semantic art gallery framework. The developer has [announced that it it no longer under development](http://sourceforge.net/projects/libverticale/).
 
 Non Open source projects which use SCons as their build system:
 
