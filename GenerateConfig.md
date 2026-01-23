@@ -29,13 +29,13 @@ def config_h_build(target, source, env):
                   config_h_defines.items())
 
     for a_target, a_source in zip(target, source):
-        config_h = file(str(a_target), "w")
-        config_h_in = file(str(a_source), "r")
+        config_h = open(str(a_target), "w")
+        config_h_in = open(str(a_source), "r")
         config_h.write(config_h_in.read() % config_h_defines)
         config_h_in.close()
         config_h.close()
 ```
-If you want to get values directly from your environment you can set config_h_defines to env.Dictionary(): 
+If you want to get values directly from your environment you can use a call to `env.Dictionary()` to set `config_h_defines`:
 ```python
 #!python
 def config_h_build(target, source, env):
@@ -46,8 +46,8 @@ def config_h_build(target, source, env):
                   config_h_defines.items())
 
     for a_target, a_source in zip(target, source):
-        config_h = file(str(a_target), "w")
-        config_h_in = file(str(a_source), "r")
+        config_h = open(str(a_target), "w")
+        config_h_in = open(str(a_source), "r")
         config_h.write(config_h_in.read() % config_h_defines)
         config_h_in.close()
         config_h.close()
@@ -62,7 +62,7 @@ env.AlwaysBuild(env.Command('config.h', 'config.h.in', config_h_build))
 And of course here is our mocked-up config.h.in: 
 
 
-```txt
+```C
 #define INSTALL_PREFIX "%(install_prefix)s"
 
 #define VERSION_STR "%(version_str)s"
@@ -76,10 +76,10 @@ And of course here is our mocked-up config.h.in:
 #endif
 
 ```
-This would generate the following config.h.  We assume that the prefix was set to /usr/local and that it is *not* a debug build. 
+This would generate the following `config.h`.  We assume that the prefix was set to `/usr/local` and that it is *not* a debug build. 
 
 
-```txt
+```C
 #define INSTALL_PREFIX "/usr/local"
 
 #define VERSION_STR "1.0"
@@ -95,7 +95,7 @@ This would generate the following config.h.  We assume that the prefix was set t
 The whole sequence of: 
 
 
-```txt
+```C
 #if %(blah)d
 #define WHATEVER
 #endif
@@ -103,7 +103,7 @@ The whole sequence of:
 Is kind of ugly, I'm pretty sure you could also do: 
 
 
-```txt
+```C
 #define WHATEVER %(blah)d
 ```
-and then in your code, check for it by doing #if WHATEVER, instead of #ifdef WHATEVER. 
+and then in your code, check for it by doing `#if WHATEVER`, instead of `#ifdef WHATEVER`. 
