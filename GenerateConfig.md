@@ -7,12 +7,12 @@ We stick this in our SConstruct:
 
 def print_config(msg, two_dee_iterable):
     # this function is handy and can be used for other configuration-printing tasks
-    print
-    print msg
-    print
+    print()
+    print(msg)
+    print()
     for key, val in two_dee_iterable:
-        print "    %-20s %s" % (key, val)
-    print
+        print("    %-20s %s" % (key, val))
+    print()
 
 def config_h_build(target, source, env):
 
