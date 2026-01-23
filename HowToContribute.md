@@ -1,6 +1,6 @@
 # How to contribute to SCons
 
-If you try to pick up one of the following ideas but get stuck or have additional questions, please come to our User mailing list `scons-users@scons.org` and ask. We're open to your suggestions and would appreciate your help very much.
+If you try to pick up one of the following ideas but get stuck or have additional questions, please come to our User mailing list `scons-users@python.org` and ask. We're open to your suggestions and would appreciate your help very much.
 
 
 ## Ideas that don't involve programming
