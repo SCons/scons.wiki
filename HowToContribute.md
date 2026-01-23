@@ -32,11 +32,9 @@ Simply add them to this page...or discuss them first on our User mailing list `s
 ## Some hacking skills required
 
 * **Tools**:
-Adopt a Tool/Builder from the [Wiki](ContributedBuilders) and convert it into a DVCS repo. Publish a simple Builder that you wrote, via the [ToolsIndex](ToolsIndex) page.  
+Adopt a Tool/Builder from the [Wiki](ContributedBuilders) and convert it into a PR against the [SCons Contrib](https://github.com/scons/scons-contrib) repository. Publish a simple Builder that you wrote, via the [ToolsIndex](ToolsIndex) page.  
 * **Bug tracking**:
 Scan recent posts on the [mailing lists](https://www.scons.org/lists.html) for bug reports that haven't been added to the [issue tracker](https://github.com/scons/scons/issues) yet. Help other users to create proper bug reports.  
-* **GSoC**:
-If you are a student and want to contribute to SCons you can apply to the [Google Summer of Code](GSoC). Otherwise you can volunteer as a mentor, or come up with new ideas for the students.  
 * **Development**:
 Help in development by [hacking the core](DeveloperGuide) and fixing bugs. [Add more tests](DevGuide-TestingMethodology) or improve the existing ones.  
 
