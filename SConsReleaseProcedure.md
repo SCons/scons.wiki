@@ -16,7 +16,7 @@ git clean -xfd
 
 ## Prepare Binaries and Doc
 
-- [ ] Check for any instances of `NEXT_RELEASE` or `PREVIOUS_RELEASE` in the code/docs and replace with the version being released. (TODO: Script this)
+- [ ] Check for any instances of `NEXT_RELEASE` or `PREVIOUS_RELEASE` in the code/docs and replace with the version being released.
 
 ```bash
 python bin/update-version-strings.py --next 4.11.0 --prev 4.10.1
