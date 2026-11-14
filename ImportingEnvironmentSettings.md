@@ -8,7 +8,7 @@ However, sometimes you do want to import settings from your environment (see the
 /!\ First, you should think about importing **ONLY** those settings you want: 
 
 
-```txt
+```python
 env = Environment()
 env.Append(CCACHEDIR = os.environ['CCACHEDIR'])
 ```
@@ -19,13 +19,13 @@ Do you _really_ want to open this Pandora's box?!
 If you still do, then you could use the simple method shown in [ExternalTools](ExternalTools): 
 
 
-```txt
-env = Environment(ENV = os.environ)
+```python
+env = Environment(ENV=os.environ)
 ```
 but this is likely to break for some platforms (e.g. Win32) because the Platform initialization of SCons may have already prepared some settings (like paths, etc.) that would be overwritten and lost by the above substitution. The following method is a little more involved, but makes sure that combinative elements like paths are correctly concatenated rather than replaced: 
 
 
-```txt
+```python
 def ENV_update(tgt_ENV, src_ENV):
     for K in src_ENV.keys():
         if K in tgt_ENV.keys() and K in [ 'PATH', 'LD_LIBRARY_PATH',
@@ -46,23 +46,19 @@ AttributeError: SConsEnvironment instance has no attribute 'keys':
     if K in tgt_ENV.keys() and K in [ 'PATH', 'LD_LIBRARY_PATH',
 ```
 I suspect ENV_update is supposed to be called as follows 
-```txt
+```python
 ENV_update(env['ENV'], os.environ)
 ```
 SCons 0.96.1; Python 2.4.1; WinXP; - [TomHoward](TomHoward) 
 
-
-
 ---
 
- 
-
 Sorry to ruin this page. I run scons 0.95 on Windows ME with VC6. I alway get the anonying messages of 'Bad command or filename' when invoking cl.exe or link.exe, and my environment is OK. Finally, I change 
-```txt
+```python
 args = [sh, '/C', escape(string.join(args))]
 ```
 in Platform\win32.py to 
-```txt
+```python
 args = [sh, '/E:4096 /C', string.join(args)]
 ```
 Everything seems right then. That's all. 
