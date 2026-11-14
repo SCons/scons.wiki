@@ -10,7 +10,7 @@ However, sometimes you do want to import settings from your environment (see the
 
 ```python
 env = Environment()
-env.Append(CCACHEDIR = os.environ['CCACHEDIR'])
+env.Append(CCACHEDIR=os.environ['CCACHEDIR'])
 ```
 If this is too awkward, /!\ think again, and again! 
 
@@ -28,11 +28,11 @@ but this is likely to break for some platforms (e.g. Win32) because the Platform
 ```python
 def ENV_update(tgt_ENV, src_ENV):
     for K in src_ENV.keys():
-        if K in tgt_ENV.keys() and K in [ 'PATH', 'LD_LIBRARY_PATH',
-                                          'LIB', 'INCLUDE' ]:
-            tgt_ENV[K]=SCons.Util.AppendPath(tgt_ENV[K], src_ENV[K])
+        if K in tgt_ENV.keys() and K in ["PATH", "LD_LIBRARY_PATH", "LIB", "INCLUDE"]:
+            tgt_ENV[K] = SCons.Util.AppendPath(tgt_ENV[K], src_ENV[K])
         else:
-            tgt_ENV[K]=src_ENV[K]
+            tgt_ENV[K] = src_ENV[K]
+
 
 env = Environment()
 ENV_update(env, os.environ)
@@ -62,3 +62,9 @@ in Platform\win32.py to
 args = [sh, '/E:4096 /C', string.join(args)]
 ```
 Everything seems right then. That's all. 
+
+---
+
+Some much later updates... `Environment` instances (and overrides) do now provide a `keys()` method.
+
+The tricky thing about updating environments is: keyword-style assignments in the `Environment()` call overwrite, and risk causing problems. For example, assigning to `ENV` on Windows means the original setting of `ENV['SystemRoot']` is clobbered, and there are commands on Windows that simply won't work without an environment setting of `SystemRoot`.  On the other hand, using a method like `env.Append` avoids that problem, but in some cases comes too late - if the setting is needed by a tool, by the time you have created the Environment instance, the tool initialization has already run, and won't notice that you later changed a setting.  Care is needed to get this right!
