@@ -26,7 +26,7 @@ In SCons 2.1 and later, the following paths are tried in order to detect SCons s
 | Solaris (sunos)  | `/opt/sfw/scons`<br> `/usr/share/scons`<br> `~/.scons` |
 | Linux/HPUX/... (other) | `/usr/share/scons`<br> `~/.scons` |
 
-(see also sect. 18.7 [http://scons.org/doc/production/HTML/scons-user/ch18s07.html](http://scons.org/doc/production/HTML/scons-user/ch18s07.html) in the User's Guide).
+(see also sect. [17.8. Where To Put Your Custom Builders and Tools](https://scons.org/doc/production/HTML/scons-user.html#sect-builders-tools-placement)](https://scons.org/doc/production/HTML/scons-user.html#sect-builders-tools-placement) in the User's Guide).
 
 This makes the tool available but it must be included explicitly in an SCons build by creating an Environment with a `tools` entry since only named tools from the SCons core are initialized automatically when SCons runs. Example:
 
@@ -84,7 +84,7 @@ Wayland | git | <https://git.sr.ht/~sircmpwn/scons-wayland-scanner> | `git clone
 
 
 
-[1]: The D tool is no longer developed outside of the SCons source tree (as it once was) to enable correct integration between D, C++ and C in multi-language systems.  D tool development now happens in [a clone of the SCons repository specifically for developing the D tool](https://bitbucket.org/russel/scons_d_tooling).
+[1]: The D tool is no longer developed outside of the SCons source tree (as it once was) to enable correct integration between D, C++ and C in multi-language systems.  D tool development now happens directly in the SCons core.
 
 # Workflows
 
